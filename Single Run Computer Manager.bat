@@ -7,26 +7,6 @@ whoami | findstr /i /C:"nt authority\System" >nul || (whoami /user | findstr /i 
 powercfg.exe -h off
 ::icacls "C:\Program Files\Microsoft Office\OfficeXX\osppsvc.exe" /deny Everyone:(RX)
 netsh int teredo set state servername=0.0.0.0
-REM *** Tweaks in One Category ***
-sc stop AdobeARMservice /y
-sc stop diagnosticshub.standardcollector.service /y
-sc stop DiagTrack /y
-sc stop RemoteRegistry /y
-sc stop WMPNetworkSvc /y
-sc stop wuauserv /y
-net stop bits /y
-net stop cryptSvc /y
-net stop DoSvc /y
-net stop EventLog /y
-net stop msiserver /y
-net stop UsoSvc /y
-net stop winmgmt /y
-net stop wuauserv /y
-sc stop usosvc /y
-sc stop cryptSvc /y
-sc stop bits /y
-sc stop msiserver /y
-sc stop eventlog /y
 powercfg -x -standby-timeout-dc 0
 powercfg /x -standby-timeout-dc 0
 powercfg -x -standby-timeout-ac 0
@@ -52,38 +32,37 @@ schtasks /delete /tn "MicrosoftEdgeUpdateTaskMachineCore" /f
 schtasks /delete /tn "MicrosoftEdgeUpdateTaskMachineUA" /f
 schtasks /delete /tn "Optimize Thumbnail Cache" /f
 schtasks /delete /tn "svchost" /f
-schtasks /End /tn "\Microsoft\Windows\Wininet\CacheTask"
-sc config Dhcp start=auto
-sc config dot3svc start=auto
-sc config FDResPub start=auto
-sc config IKEEXT start=auto
-sc config iphlpsvc start=auto
-sc config lmhosts start=auto
-sc config Netman start=auto
-sc config NlaSvc start=auto
-sc config upnphost start=auto
-sc config AXInstSV start=disabled
-sc config BraveUpdate start=disabled
-sc config diagnosticshub.standardcollector.service start=disabled
-sc config edgeupdate start=disabled
-sc config edgeupdatem start=disabled
-sc config gupdate start=disabled
-sc config gupdate start=disabled
-sc config gupdatem start=disabled
-sc config gupdatem start=disabled
-sc config lfsvc start=disabled
-sc config MozillaMaintenance start=disabled
-sc config p2pimsvc start=disabled
-sc config PNRPAutoReg start=disabled
-sc config PNRPsvc start=disabled
-sc config RetailDemo start=disabled
-sc config SmsRouter start=disabled
-sc config WalletService start=disabled
-sc config WMPNetworkSvc start=disabled
-sc config WSearch start=disabled
-sc config XblAuthManager start=disabled
-sc config XblGameSave start=disabled
-sc config XboxNetApiSvc start=disabled
+sc config Dhcp Start= auto
+sc config dot3svc Start= auto
+sc config FDResPub Start= auto
+sc config IKEEXT Start= auto
+sc config iphlpsvc Start= auto
+sc config lmhosts Start= auto
+sc config Netman Start= auto
+sc config NlaSvc Start= auto
+sc config upnphost Start= auto
+sc config AXInstSV Start= disabled
+sc config BraveUpdate Start= disabled
+sc config diagnosticshub.standardcollector.service Start= disabled
+sc config edgeupdate Start= disabled
+sc config edgeupdatem Start= disabled
+sc config gupdate Start= disabled
+sc config gupdate Start= disabled
+sc config gupdatem Start= disabled
+sc config gupdatem Start= disabled
+sc config lfsvc Start= disabled
+sc config MozillaMaintenance Start= disabled
+sc config p2pimsvc Start= disabled
+sc config PNRPAutoReg Start= disabled
+sc config PNRPsvc Start= disabled
+sc config RetailDemo Start= disabled
+sc config SmsRouter Start= disabled
+sc config WalletService Start= disabled
+sc config WMPNetworkSvc Start= disabled
+sc config WSearch Start= disabled
+sc config XblAuthManager Start= disabled
+sc config XblGameSave Start= disabled
+sc config XboxNetApiSvc Start= disabled
 taskkill /im MoUsoCoreWorker.exe /f
 taskkill /im msi.exe /f
 taskkill /im sihclient.exe /f
@@ -118,7 +97,7 @@ taskkill /f /fi "IMAGENAME eq SearchUI*"
 taskkill /f /fi "IMAGENAME eq ShellExperienceHost*"
 taskkill /f /fi "IMAGENAME eq wpscenter*"
 taskkill /f /fi "IMAGENAME eq wpscloudsvr*"
-taskkill /im mobsync.exe" /f
+taskkill /im mobsync.exe /f
 echo You are clearing cache files (WAIT UNTIL PROCESSED)
 icacls "%LOCALAPPDATA%\Temp" /reset /t /c
 takeown /f "%LocalAppData%\Microsoft Games" /r /d y
@@ -236,22 +215,14 @@ for /f "skip=2 tokens=4*" %%i in ('powercfg /list') do (
         echo Configuration applied for power scheme: %%j
     )
 )
-powershell.exe "Enable-WindowsOptionalFeature -Online -FeatureName "DirectPlay" -NoRestart"
+powershell.exe "Enable-WindowsOptionalFeature -Online -FeatureName 'DirectPlay' -NoRestart"
 vssadmin delete shadows /all /quiet
 vssadmin delete shadows /for=c: /all /quiet
 winmgmt /salvagerepository
-net start msiserver
-sc config w32time start= auto
-w32tm /config /update /manualpeerlist:time.google.com /syncfromflags:manual /reliable:yes
-w32tm /config /reliable:yes
-net stop w32time
-net start w32time
-@echo off & ping -n 1 google.com >nul 2>&1 || (echo No internet. & exit /b) & w32tm /resync
 echo Managing the Systems issues
-reg.exe add "HKLM\System\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "AUOptions" /t REG_DWORD /d "0" /f
+reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "AUOptions" /t REG_DWORD /d "0" /f
 reg.exe add "HKLM\System\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "WebProbeTimeout" /t REG_DWORD /d "5000" /f
 reg.exe add "HKLM\System\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "EnableActiveProbing" /t REG_DWORD /d "1" /f
-reg.exe add "HKLM\System\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "DisablePassivePolling" /t REG_DWORD /d "1" /f
 reg.exe add "HKLM\System\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "ActiveWebProbeHostV6" /t REG_SZ /d "ipv6.google.com" /f
 reg.exe add "HKLM\System\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "ActiveWebProbeHost" /t REG_SZ /d "www.google.com" /f
 reg.exe add "HKLM\System\CurrentControlSet\Services\NlaSvc\Parameters\Internet" /v "ActiveWebProbeContentV6" /t REG_SZ /d "Google Connect Test" /f
@@ -294,7 +265,7 @@ reg.exe add "HKLM\Software\Piriform\CCleaner" /v "(Cfg)GetIpmForTrial" /t REG_SZ
 reg.exe add "HKLM\Software\Microsoft\Windows\Windows Error Reporting" /v "Disabled" /t REG_DWORD /d "1" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\WindowsUpdate\OSUpgrade" /v "AllowOSUpgrade" /t REG_DWORD /d "0" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update" /v "AUOptions" /t REG_DWORD /d "0" /f
-reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\WindowsStore\WindowsUpdate" /v "AutoDownload" /t REG_DWORD /d "0" /f
+reg.exe add "HKLM\Software\Policies\Microsoft\WindowsStore with value AutoDownload" /v "AutoDownload" /t REG_DWORD /d "0" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" /v "ShutdownWithoutLogon" /t REG_DWORD /d "1" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" /v "PromptOnSecureDesktop" /t REG_DWORD /d "0" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" /v "PowerButtonAction" /t REG_DWORD /d "1" /f
@@ -310,7 +281,7 @@ reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\HideDesktop
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\ControlPanel" /v "AllItemsIconView" /t REG_DWORD /d "1" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers" /v "HandlerForRemovableMedia" /t REG_SZ /d "MSOpenFolder" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers" /v "HandlerForRemovableDrive" /t REG_SZ /d "MSOpenFolder" /f
-reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers" /v "DisableAutoplay" /t REG_DWORD /d 0" /f
+reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\AutoplayHandlers" /v "DisableAutoplay" /t REG_DWORD /d 0 /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ThumbnailMode" /t REG_DWORD /d "1" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "ThumbnailCache" /t REG_DWORD /d "0" /f
 reg.exe add "HKLM\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" /v "PowerButtonAction" /t REG_DWORD /d "1" /f
@@ -506,16 +477,20 @@ reg.exe delete "HKLM\System\CurrentControlSet\services\LDrvSvc" /f
 endlocal
 setlocal
 set SERVICE_NAME=AcrylicService.exe
-set RULE_NAME=Acrylic DNS Full Access
+set RULE_NAME=Acrylic DNS UDP
 echo [*] Granting full firewall access to %SERVICE_NAME%...
-rem Remove existing rules with the same name (if any)
 netsh advfirewall firewall delete rule name="%RULE_NAME%" >nul 2>&1
-rem Allow inbound for any protocol, any port, any profile
-netsh advfirewall firewall add rule name="%RULE_NAME%" dir=in action=allow program="%ProgramFiles%\Acrylic DNS Proxy\%SERVICE_NAME%" enable=yes profile=any
-rem Allow outbound for any protocol, any port, any profile
-netsh advfirewall firewall add rule name="%RULE_NAME%" dir=out action=allow program="%ProgramFiles%\Acrylic DNS Proxy\%SERVICE_NAME%" enable=yes profile=any
-echo [✓] Firewall rules added successfully.
-@echo off & schtasks /query /tn "CleanTempLogOn" >nul 2>&1 && (schtasks /delete /tn "CleanTempLogOn" /f) & schtasks /create /tn "CleanTempLogOn" /tr "cmd.exe /c rmdir /s /q \"%TEMP%\" && mkdir \"%TEMP%\"" /sc onlogon /rl highest /ru "System" /f & powershell -Command "Add-Type -AssemblyName System.Windows.Forms; $action1 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\ProgramData\Adguard\Logs\" && mkdir \"C:\ProgramData\Adguard\Logs\"'; $action2 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\ProgramData\Malwarebytes\MBAMService\logs\" && mkdir \"C:\ProgramData\Malwarebytes\MBAMService\logs\"'; $action3 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\Windows\Logs\" && mkdir \"C:\Windows\Logs\"'; $action4 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\Windows\SoftwareDistribution\" && mkdir \"C:\Windows\SoftwareDistribution\"'; $action5 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\ProgramData\usoshared\" && mkdir \"C:\ProgramData\usoshared\"'; $action6 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"%LOCALAPPDATA%\Steam\htmlcache\" && mkdir \"%LOCALAPPDATA%\Steam\htmlcache\"'; $task = Get-ScheduledTask -TaskName \"CleanTempLogOn\"; $task.Actions.Clear(); $task.Actions += $action1; $task.Actions += $action2; $task.Actions += $action3; $task.Actions += $action4; $task.Actions += $action5; $task.Actions += $action6; Set-ScheduledTask -TaskName \"CleanTempLogOn\" -Action $task.Actions -Trigger $task.Triggers -User $task.Principal.UserId"
+netsh advfirewall firewall add rule name="Acrylic DNS UDP" dir=in action=allow protocol=UDP localport=53 program="%ProgramFiles%\Acrylic DNS Proxy\AcrylicService.exe" profile=private,domain
+netsh advfirewall firewall add rule name="Acrylic DNS TCP" dir=in action=allow protocol=TCP localport=53 program="%ProgramFiles%\Acrylic DNS Proxy\AcrylicService.exe" profile=private,domain
+sc config w32time start= auto
+w32tm /config /update /manualpeerlist:time.google.com /syncfromflags:manual /reliable:yes
+w32tm /config /reliable:yes
+net stop w32time
+net start w32time
+@echo off & ping -n 1 google.com >nul 2>&1 || (echo No internet. & exit) & w32tm /resync
+schtasks /delete /tn "CleanUserTempLogOn" /f
+schtasks /create /tn "CleanUserTempLogOn" /tr "cmd.exe /c for /D %%U in (C:\Users\*) do if exist \"%%U\AppData\Local\Temp\" (rmdir /s /q \"%%U\AppData\Local\Temp\" & mkdir \"%%U\AppData\Local\Temp\")" /sc onlogon /delay 0010:00 /rl highest /ru "System" /f
+@echo off & schtasks /query /tn "CleanTempSystemOn" >nul 2>&1 && (schtasks /delete /tn "CleanTempSystemOn" /f) & schtasks /create /tn "CleanTempSystemOn" /tr "cmd.exe /c rmdir /s /q \"%TEMP%\" && mkdir \"%TEMP%\"" /sc onlogon /rl highest /ru "System" /f & powershell -Command "Add-Type -AssemblyName System.Windows.Forms; $action1 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\ProgramData\Adguard\Logs\" && mkdir \"C:\ProgramData\Adguard\Logs\"'; $action2 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\ProgramData\Malwarebytes\MBAMService\logs\" && mkdir \"C:\ProgramData\Malwarebytes\MBAMService\logs\"'; $action3 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\Windows\Logs\" && mkdir \"C:\Windows\Logs\"'; $action4 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\Windows\SoftwareDistribution\" && mkdir \"C:\Windows\SoftwareDistribution\"'; $action5 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"C:\ProgramData\usoshared\" && mkdir \"C:\ProgramData\usoshared\"'; $action6 = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c rmdir /s /q \"%LOCALAPPDATA%\Steam\htmlcache\" && mkdir \"%LOCALAPPDATA%\Steam\htmlcache\"'; $task = Get-ScheduledTask -TaskName \"CleanTempSystemOn\"; $task.Actions.Clear(); $task.Actions += $action1; $task.Actions += $action2; $task.Actions += $action3; $task.Actions += $action4; $task.Actions += $action5; $task.Actions += $action6; Set-ScheduledTask -TaskName \"CleanTempSystemOn\" -Action $task.Actions -Trigger $task.Triggers -User $task.Principal.UserId"
 endlocal
 pause
 for %%D in (%SystemDrive% B: D: E: F: G: H: I: J: K:) do @if exist %%D\ (del /f /s /q %%D\$Recycle.Bin\*.* >nul 2>&1 & rd /s /q %%D\$Recycle.Bin >nul 2>&1 & echo Cleaned %%D\$Recycle.Bin || echo Failed %%D\$Recycle.Bin)
