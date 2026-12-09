@@ -1,3 +1,17 @@
+<# :
+@echo off
+powershell -NoP -EP Bypass -C "$f='%~f0';iex(((gc $f -Raw)-split ('#'+'LIST'))[0])"
+pause&exit /b
+#>
+$env:Path+=";"+(Split-Path $f)
+$l=gc $f|%{if($_ -match '^\s*"([\w.]+)"\s*$'){$Matches[1]}}
+if(!(gcm adb -EA 0)){'adb not found: put this .bat in your platform-tools folder';exit}
+if((adb get-state 2>&1)-ne'device'){'No device';exit}
+$m=adb shell pm list packages|%{$_.Trim()-replace'^package:'}|?{$_ -in $l}|sort -u
+$m;if(!$m){'Nothing to remove';exit}
+if((Read-Host "Remove $($m.Count) above? Type YES")-ne'YES'){exit}
+$m|%{"$_ : "+(adb shell pm uninstall --user 0 $_ 2>&1)}|Tee "$f.log" -Append
+#LIST
 @setlocal enableextensions
 title BokaRoka's Safe-to-Remove BLOATWARE APK's
 color 1b
@@ -423,12 +437,10 @@ for %%X in (
 "com.qualcomm.embms"
 "com.qualcomm.qti.autoregistration"
 "com.qualcomm.qti.callfeaturessetting"
-"com.qualcomm.qti.ims"
 "com.qualcomm.qti.lpa"
 "com.qualcomm.qti.modemtestmode"
 "com.qualcomm.qti.qms.service.telemetry"
 "com.qualcomm.qti.smq"
-"com.qualcomm.qti.uim"
 "com.redteamobile.roaming"
 "com.rlk.mi"
 "com.rlk.weathers"
@@ -505,7 +517,6 @@ for %%X in (
 "com.transsion.wifiplaytogether"
 "com.transsnet.store"
 "com.trassion.infinix.xclub"
-"com.trustonic.teeservice"
 "com.verizon.remotesimlock"
 ) do (
 adb shell pm uninstall %%X
