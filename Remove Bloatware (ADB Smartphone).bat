@@ -33,6 +33,10 @@ pause
 adb devices
 cls
 for %%X in (
+"com.little.datapure"
+"com.pri.childrenspace"
+"com.pri.gamebooster"
+"com.pri.software"
 "com.netflix.mediaclient"
 "com.netflix.partner.activation"
 "com.netflix.mediaclient.kids"
