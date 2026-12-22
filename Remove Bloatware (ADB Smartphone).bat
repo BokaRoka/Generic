@@ -42,7 +42,7 @@ if((adb get-state 2>&1)-ne'device'){'No device';exit}
 $m=adb shell pm list packages|%{$_.Trim()-replace'^package:'}|?{$_ -in $l}|sort -u
 $m;if(!$m){'Nothing to Disable';exit}
 if((Read-Host "Disable $($m.Count) above? Type YES")-ne'YES'){exit}
-$m|%{"$_ : "+(adb shell pm uninstall --user 0 $_ 2>&1)}
+$m|%{$r="$(adb shell pm uninstall --user 0 $_ 2>&1)";if($r-notmatch'Success'){$r+=if("$(adb shell pm disable-user --user 0 $_ 2>&1)"-match'new state'){' -> Disabled'}else{' -> Disable failed'}};"$_ : $r"}
 #LIST
 "air.com.playtika.slotomania"
 "android.autoinstalls.config.xiaomi.daisy"
@@ -160,8 +160,6 @@ $m|%{"$_ : "+(adb shell pm uninstall --user 0 $_ 2>&1)}
 "com.enhance.gameservice"
 "com.eterno"
 "com.facebook.appmanager"
-"com.facebook.katana"
-"com.facebook.lite"
 "com.facebook.orca"
 "com.facebook.services"
 "com.facebook.system"
@@ -239,7 +237,6 @@ $m|%{"$_ : "+(adb shell pm uninstall --user 0 $_ 2>&1)}
 "com.idea.questionnaire"
 "com.ino.cleanmaster"
 "com.ino.weatherapp"
-"com.instagram.android"
 "com.iqoo.powersaving"
 "com.iqoo.secure"
 "com.jio.media.ondemand"
@@ -420,7 +417,10 @@ $m|%{"$_ : "+(adb shell pm uninstall --user 0 $_ 2>&1)}
 "com.realmecomm.app"
 "com.realmepay.payments"
 "com.realmestore.app"
+"com.oppo.usercenter"
+"com.oplus.vip"
 "com.redteamobile.roaming"
+"com.oplus.member"
 "com.rlk.mi"
 "com.rlk.weathers"
 "com.rongcard.eid"
@@ -677,7 +677,6 @@ $m|%{"$_ : "+(adb shell pm uninstall --user 0 $_ 2>&1)}
 "com.xtsapp.coolvideo"
 "com.xui.xhide"
 "com.zaz.translate"
-"com.zhiliaoapp.musically"
 "com.zynga.words3"
 "cootek.smartinputv5.language.oem.hindi"
 "facebook.appmanager"
@@ -743,7 +742,6 @@ $m|%{"$_ : "+(adb shell pm uninstall --user 0 $_ 2>&1)}
 "sec.android.splitsound"
 "sec.android.widgetapp.samsungapps"
 "sg.bigo.live"
-"tech.palm.id"
 taskkill /f /im adb.exe
 pause
 ::play store ==> "com.android.vending"
